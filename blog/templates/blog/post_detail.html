@@ -1,0 +1,37 @@
+{% extends "blog/base.html" %}
+{% block title %}{{ post.title }} — Simple Blog{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card-surface p-4 p-md-5">
+            <div class="mb-3">
+                <a href="{% url 'post_list' %}" class="text-decoration-none small">&larr; Back to All Posts</a>
+            </div>
+
+            <h1 class="h2 fw-bold mb-3">{{ post.title }}</h1>
+
+            <div class="d-flex align-items-center gap-3 pb-3 mb-4 border-bottom">
+                {% if post.author.profile.image %}
+                    <img src="{{ post.author.profile.image.url }}" alt="{{ post.author.username }}" class="avatar-sm">
+                {% else %}
+                    <img src="/media/profile_images/default_avatar.png" alt="{{ post.author.username }}" class="avatar-sm">
+                {% endif %}
+                <div>
+                    <div class="fw-semibold">{{ post.author.username }}</div>
+                    <div class="text-muted small">Published {{ post.created_at|date:"F d, Y \a\t h:i A" }}</div>
+                </div>
+            </div>
+
+            <div class="fs-6 lh-lg mb-4" style="white-space: pre-line;">{{ post.content }}</div>
+
+            {% if user.is_authenticated and user == post.author %}
+                <div class="d-flex gap-2 pt-3 border-top">
+                    <a href="{% url 'post_update' post.pk %}" class="btn btn-primary btn-sm px-3">Edit Post</a>
+                    <a href="{% url 'post_delete' post.pk %}" class="btn btn-danger btn-sm px-3">Delete Post</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
